@@ -7,6 +7,8 @@ module.exports = {
 
     },
 
-    DEFAULT_PAGE_SIZE: 10
+    DEFAULT_PAGE_SIZE: 10,
+
+    TAX_RATE: 0.1
 
 };

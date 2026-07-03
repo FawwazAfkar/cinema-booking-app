@@ -21,6 +21,18 @@ export default function Navbar() {
         </Link>
 
         <div className="flex items-center gap-5">
+           <Link
+            to="/movies"
+            className="text-sm font-medium text-neutral-900 underline-offset-4 transition hover:underline"
+          >
+            Movies
+          </Link>
+          <Link
+            to="/history"
+            className="text-sm font-medium text-neutral-900 underline-offset-4 transition hover:underline"
+          >
+            History
+          </Link>
           {user && (
             <span className="hidden text-sm text-neutral-500 sm:inline">
               {user.username}

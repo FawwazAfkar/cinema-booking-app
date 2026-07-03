@@ -59,22 +59,30 @@ export default function MoviesPage() {
 
         <div className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-3 lg:grid-cols-4">
           {movies.map((movie) => (
-            <Link key={movie.id} to={`/movies/${movie.id}`} className="group block">
-              <div className="aspect-[2/3] w-full overflow-hidden border border-neutral-200 bg-neutral-100">
-                <MoviePoster movie={movie} />
-              </div>
-              <div className="mt-3">
-                <h2
-                  className="truncate text-sm font-medium text-neutral-900 underline-offset-4 group-hover:underline"
-                  title={movie.movie_name}
-                >
-                  {movie.movie_name}
-                </h2>
-                <p className="mt-0.5 text-xs text-neutral-500">
-                  {movie.genre || "-"} · {formatRupiah(movie.price)}
-                </p>
-              </div>
-            </Link>
+            <div key={movie.id} className="group flex flex-col">
+              <Link to={`/movies/${movie.id}`} className="block">
+                <div className="aspect-[2/3] w-full overflow-hidden border border-neutral-200 bg-neutral-100">
+                  <MoviePoster movie={movie} />
+                </div>
+                <div className="mt-3">
+                  <h2
+                    className="truncate text-sm font-medium text-neutral-900 underline-offset-4 group-hover:underline"
+                    title={movie.movie_name}
+                  >
+                    {movie.movie_name}
+                  </h2>
+                  <p className="mt-0.5 text-xs text-neutral-500">
+                    {movie.genre || "-"} · {formatRupiah(movie.price)}
+                  </p>
+                </div>
+              </Link>
+              <Link
+                to={`/movies/${movie.id}`}
+                className="mt-3 block bg-neutral-900 px-3 py-2 text-center text-xs font-medium uppercase tracking-wider text-white transition hover:bg-neutral-700"
+              >
+                Pesan Tiket
+              </Link>
+            </div>
           ))}
         </div>
       </main>

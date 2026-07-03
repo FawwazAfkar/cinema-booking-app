@@ -3,6 +3,7 @@ import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import MoviesPage from "./pages/MoviesPage";
 import MovieDetailPage from "./pages/MovieDetailPage";
+import HistoryPage from "./pages/HistoryPage";
 import { getUser } from "./auth";
 
 // Jika belum login lempar ke /login
@@ -31,6 +32,15 @@ export default function App() {
           element={
             <ProtectedRoute>
               <MovieDetailPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/history"
+          element={
+            <ProtectedRoute>
+              <HistoryPage />
             </ProtectedRoute>
           }
         />
