@@ -15,12 +15,12 @@ async function startServer() {
         connection.release();
 
         app.listen(PORT, () => {
-            console.log(`🚀 Server running at http://localhost:${PORT}`);
+            console.log(`Server running at http://localhost:${PORT}`);
         });
 
     } catch (err) {
 
-        console.error("❌ Database Connection Failed");
+        console.error("Database Connection Failed");
         console.error(err.message);
 
         process.exit(1);

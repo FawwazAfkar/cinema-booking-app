@@ -1,8 +1,3 @@
-
-// Controller bertindak sebagai jembatan penengah atau "otak" yang mengatur komunikasi antara Model dan View.
-// Menerima permintaan (request) atau input dari pengguna (misalnya ketika pengguna mengakses URL tertentu atau menekan tombol kirim).
-// Memproses input tersebut, lalu meminta Model untuk mengambil atau memanipulasi data di database jika diperlukan.
-// Mengambil hasil dari Model, lalu memilih View mana yang tepat untuk menampilkan hasilnya ke pengguna (di sinilah fungsi res.render() atau res.redirect() yang Anda tanyakan sebelumnya digunakan).
 const Auth = require("../models/authModel");
 
 const login = async (req, res) => {

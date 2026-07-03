@@ -1,8 +1,4 @@
 const db = require("../config/database");
-const bcrypt = require("bcryptjs");
-
-// Jumlah putaran hashing bcrypt (semakin besar semakin aman tapi lebih lambat)
-const SALT_ROUNDS = 10;
 
 const User = {
 
@@ -29,9 +25,6 @@ const User = {
 
     async create(data) {
 
-        // Hash password sebelum disimpan ke database (jangan simpan plaintext)
-        const hashedPassword = await bcrypt.hash(data.password, SALT_ROUNDS);
-
         const sql = `
             INSERT INTO users
             (username,email,password)
@@ -41,7 +34,7 @@ const User = {
         const [result] = await db.query(sql, [
             data.username,
             data.email,
-            hashedPassword
+            data.password
         ]);
 
         return result;
@@ -50,11 +43,8 @@ const User = {
 
     async update(id,data){
 
-        // Jika password ikut dikirim, hash dulu; jika tidak, biarkan hash lama
-        // agar password tidak ter-reset menjadi kosong saat update biasa.
-        const hashedPassword = data.password
-            ? await bcrypt.hash(data.password, SALT_ROUNDS)
-            : null;
+        // Jika password dikirim pakai nilai baru; jika tidak, pertahankan yang lama
+        const password = data.password ? data.password : null;
 
         const sql=`
             UPDATE users
@@ -69,7 +59,7 @@ const User = {
         const [result]=await db.query(sql,[
             data.username,
             data.email,
-            hashedPassword,
+            password,
             id
         ]);
 

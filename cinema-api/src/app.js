@@ -1,8 +1,7 @@
 const express = require("express");
 const cors = require("cors");
 const errorHandler = require("./utils/errorHandler");
-const swaggerUi = require("swagger-ui-express");
-const swaggerSpec = require("./config/swagger");
+
 
 const routes = require("./routes");
 
@@ -31,15 +30,6 @@ app.get("/", (req, res) => {
 
 app.use("/api", routes);
 
-app.use(
-    "/api/docs",
-    swaggerUi.serve,
-    swaggerUi.setup(swaggerSpec)
-);
-
-// ===== Error handler (harus PALING AKHIR, setelah semua routes) =====
-// Middleware ber-parameter 4 (err, req, res, next) hanya tereksekusi
-// jika ada error yang dilempar dari middleware/route di atasnya.
 app.use(errorHandler);
 
 module.exports = app;
