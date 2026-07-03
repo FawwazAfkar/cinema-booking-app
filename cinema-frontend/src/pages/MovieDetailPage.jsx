@@ -48,6 +48,7 @@ export default function MovieDetailPage() {
     setBookError("");
     setBooking(true);
 
+    //handling form order
     try {
       await client.post("/orders", {
         user_id: user.id,

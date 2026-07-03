@@ -19,7 +19,7 @@ export default function RegisterPage() {
     setLoading(true);
 
     try {
-      // POST /api/users -> membuat user baru
+      // POST new user
       await client.post("/users", form);
       
       navigate("/login", { replace: true });
