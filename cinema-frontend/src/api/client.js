@@ -1,9 +1,9 @@
 import axios from "axios";
 
-// URL server backend Express. Ubah bila backend berjalan di host/port lain.
+// URL server backend Express. 
 export const SERVER_URL = "http://localhost:3000";
 
-// Instance axios dengan baseURL ke /api, dipakai semua request.
+// Instance axios
 const client = axios.create({
   baseURL: `${SERVER_URL}/api`,
   headers: {

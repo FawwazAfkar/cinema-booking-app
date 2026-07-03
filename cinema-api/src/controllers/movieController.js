@@ -91,9 +91,7 @@ const deleteMovie = async (req, res) => {
     }
 };
 
-// POST /api/movies/upload  (multipart/form-data, field: "image")
-// Mengunggah 1 file gambar dan mengembalikan path-nya untuk dipakai
-// sebagai nilai field `image` saat create/update movie.
+// Upload poster
 const uploadImage = async (req, res) => {
     try {
         if (!req.file) {

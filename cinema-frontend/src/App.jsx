@@ -5,7 +5,7 @@ import MoviesPage from "./pages/MoviesPage";
 import MovieDetailPage from "./pages/MovieDetailPage";
 import { getUser } from "./auth";
 
-// Membungkus halaman yang butuh login. Jika belum login, lempar ke /login.
+// Jika belum login lempar ke /login
 function ProtectedRoute({ children }) {
   return getUser() ? children : <Navigate to="/login" replace />;
 }

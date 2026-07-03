@@ -12,7 +12,7 @@ export default function MovieDetailPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Ambil detail 1 movie berdasarkan id di URL
+  // Detail Film
   useEffect(() => {
     const fetchMovie = async () => {
       setLoading(true);
@@ -41,7 +41,7 @@ export default function MovieDetailPage() {
           to="/movies"
           className="mb-8 inline-block text-sm text-neutral-500 underline-offset-4 transition hover:text-neutral-900 hover:underline"
         >
-          ← Kembali ke daftar film
+          Kembali ke daftar film
         </Link>
 
         {loading && <p className="text-sm text-neutral-500">Memuat detail film</p>}
@@ -54,12 +54,10 @@ export default function MovieDetailPage() {
 
         {!loading && !error && movie && (
           <div className="grid grid-cols-1 gap-10 md:grid-cols-[260px_1fr]">
-            {/* Poster */}
             <div className="aspect-[2/3] w-full overflow-hidden border border-neutral-200 bg-neutral-100">
               <MoviePoster movie={movie} />
             </div>
 
-            {/* Informasi detail */}
             <div>
               <p className="text-xs uppercase tracking-widest text-neutral-400">
                 {movie.genre || "Film"}

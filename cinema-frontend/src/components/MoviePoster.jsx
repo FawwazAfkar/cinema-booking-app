@@ -1,7 +1,5 @@
 import { movieImageUrl } from "../utils/format";
 
-// Menampilkan gambar movie (grayscale, agar konsisten monokrom).
-// Bila tidak ada gambar, tampilkan placeholder inisial nama film.
 export default function MoviePoster({ movie, className = "" }) {
   const url = movieImageUrl(movie.image);
 

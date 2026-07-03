@@ -17,13 +17,7 @@ class Auth {
             throw new Error("Password wajib diisi");
         }
 
-        // Validasi format email menggunakan Regular Expression (Regex)
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(email)) {
-            throw new Error("Format email tidak valid");
-        }
-
-        // Ambil user beserta password-nya berdasarkan username + email
+        // validasi user
         const sql = `SELECT id, username, email, password FROM users WHERE username = ? AND email = ? AND deleted_at IS NULL`;
         const [rows] = await db.query(sql, [
             username,

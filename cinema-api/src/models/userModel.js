@@ -43,7 +43,6 @@ const User = {
 
     async update(id,data){
 
-        // Jika password dikirim pakai nilai baru; jika tidak, pertahankan yang lama
         const password = data.password ? data.password : null;
 
         const sql=`

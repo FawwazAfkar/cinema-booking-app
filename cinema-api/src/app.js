@@ -7,20 +7,16 @@ const routes = require("./routes");
 
 const app = express();
 
-// ===== Middleware global (dijalankan SEBELUM routes) =====
 app.use(cors());
 
-// Parser body: JSON dan form-urlencoded harus ada sebelum routes
-// agar req.body terisi saat controller membacanya.
 app.use(express.json());
 app.use(express.urlencoded({
     extended: true
 }));
 
-// Menyajikan file statis hasil upload di http://localhost:3000/uploads/<file>
 app.use("/uploads", express.static("uploads"));
 
-// ===== Routes =====
+// Routes
 app.get("/", (req, res) => {
     res.json({
         success: true,

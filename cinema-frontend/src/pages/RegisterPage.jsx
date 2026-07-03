@@ -21,7 +21,7 @@ export default function RegisterPage() {
     try {
       // POST /api/users -> membuat user baru
       await client.post("/users", form);
-      // Setelah daftar berhasil, arahkan ke halaman login
+      
       navigate("/login", { replace: true });
     } catch (err) {
       const message =
@@ -107,10 +107,7 @@ export default function RegisterPage() {
 
           <p className="text-center text-sm text-neutral-500">
             Sudah punya akun?{" "}
-            <Link
-              to="/login"
-              className="font-medium text-neutral-900 underline-offset-4 hover:underline"
-            >
+            <Link to="/login" className="font-medium text-neutral-900 underline-offset-4 hover:underline">
               Masuk
             </Link>
           </p>
